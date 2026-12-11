@@ -1,0 +1,44 @@
+# ---- Dependencies ----
+node_modules/
+
+# ---- Build output ----
+dist/
+build/
+*.tsbuildinfo
+.vite/
+
+# ---- Secrets & local env (NEVER commit) ----
+.env
+.env.*
+!.env.example
+
+# ---- Neon CLI local link/state ----
+.neon
+.neon/
+
+# ---- Logs ----
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# ---- Test / coverage ----
+coverage/
+
+# ---- Editors & IDEs ----
+.vscode/
+!.vscode/extensions.json
+.idea/
+*.swp
+*.swo
+
+# ---- OS files ----
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ---- Misc ----
+*.local
+.cache/
+tmp/

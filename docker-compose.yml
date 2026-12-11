@@ -1,0 +1,14 @@
+# Optional: local Postgres for development.  Run: docker compose up -d
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: spendsnap
+    ports:
+      - "5432:5432"
+    volumes:
+      - spendsnap-db:/var/lib/postgresql/data
+volumes:
+  spendsnap-db:

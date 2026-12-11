@@ -1,0 +1,20 @@
+{
+  "name": "spendsnap",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Expense requests from Claude, approved by humans. No AI inside the app.",
+  "scripts": {
+    "setup": "npm install && npm --prefix server install && npm --prefix client install",
+    "dev": "concurrently -n server,client -c blue,magenta \"npm --prefix server run dev\" \"npm --prefix client run dev\"",
+    "build": "npm --prefix server ci --include=dev && npm --prefix client ci --include=dev && npm --prefix client run build && npm --prefix server run build",
+    "start": "npm --prefix server start",
+    "db:seed": "npm --prefix server run db:seed",
+    "db:reset": "npm --prefix server run db:seed -- --reset"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "devDependencies": {
+    "concurrently": "^10.1.0"
+  }
+}
