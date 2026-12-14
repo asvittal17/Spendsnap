@@ -34,6 +34,8 @@ export type RequestFields = {
 export const api = {
   me: () => request<{ user: User }>("GET", "/auth/me"),
   login: (email: string, password: string) => request<{ user: User }>("POST", "/auth/login", { email, password }),
+  register: (fields: { name: string; email: string; password: string; role: "employee" | "manager" }) =>
+    request<{ user: User }>("POST", "/auth/register", fields),
   logout: () => request<{ ok: true }>("POST", "/auth/logout"),
 
   listRequests: (status?: Status) =>

@@ -22,6 +22,24 @@ export async function verifyLogin(email: string, password: string): Promise<Acto
   return { id: user.id, name: user.name, email: user.email, role: user.role };
 }
 
+/** Creates a dashboard account. Returns null if the email is already registered. */
+export async function createUser(input: {
+  name: string;
+  email: string;
+  password: string;
+  role: Actor["role"];
+}): Promise<Actor | null> {
+  const hash = await bcrypt.hash(input.password, 10);
+  const { rows } = await pool.query(
+    `INSERT INTO users (email, name, password_hash, role)
+     VALUES (lower($1), $2, $3, $4)
+     ON CONFLICT (email) DO NOTHING
+     RETURNING id, name, email, role`,
+    [input.email.trim(), input.name.trim(), hash, input.role],
+  );
+  return rows[0] ?? null;
+}
+
 export function issueSession(actor: Actor): string {
   return jwt.sign({ sub: String(actor.id), kind: "session" }, config.jwtSecret, {
     expiresIn: `${config.sessionTtlHours}h`,
